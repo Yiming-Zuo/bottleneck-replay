@@ -1,0 +1,9 @@
+defaults:
+  - config
+  - _self_
+experiment_path: ${paths.experiment_dir}
+ckpt_path: last.npz
+data_split: test
+mode: test
+surface: production
+evaluation_seed: 419

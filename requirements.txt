@@ -1,0 +1,1 @@
+-e .[molecular,analysis,test,workflow]

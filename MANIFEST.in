@@ -1,0 +1,11 @@
+include LICENSE
+include tools/build_dist.py
+include .project-root model.png train.py test.py stats.py preprocess.py environment.yml install.sh requirements.txt
+recursive-include scripts *.sh
+recursive-include configs *.yaml *.json
+include src/__init__.py src/metrics.py
+recursive-include src/tasks *.py
+recursive-include src/models *.py
+recursive-include src/modules *.py
+recursive-include src/datamodules *.py
+recursive-include src/utils *.py

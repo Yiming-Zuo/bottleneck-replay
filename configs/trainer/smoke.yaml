@@ -1,0 +1,27 @@
+label: demo
+sampling:
+  edges: 3
+  moves: 1
+  leapfrog_steps: 1
+  warmup_steps: 2
+  probe_steps: 2
+  fresh_steps: 2
+  fisher_pairs: 1
+  tuning_rounds: 1
+  initial_step_nm: 0.0001
+  learning_rate: 0.00001
+arrival:
+  total_steps: 2
+  repair_steps: 1
+  batch_size: 2
+  replay_per_batch: 1
+  memory_bytes: 272000
+  gamma: 0.2
+  admission_probe_repeats: 3
+  tune_rounds: 1
+  admission_draws: 1
+evaluation:
+  warmup_steps: 2
+  probe_steps: 2
+  production_steps: 2
+  old_task_probability: 1

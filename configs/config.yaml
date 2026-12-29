@@ -1,0 +1,26 @@
+defaults:
+  - experiment: tempering/bottleneck_replay
+  - datamodule: peptides
+  - trainer: smoke
+  - _self_
+
+paths:
+  log_dir: logs
+  experiment_dir: ${paths.log_dir}/${name}
+
+callbacks:
+  save_checkpoints: true
+
+logger:
+  print_config: false
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: ${paths.log_dir}/.hydra/${now:%Y-%m-%d}/${now:%H-%M-%S-%f}
+
+name: tempering/${datamodule.name}/${experiment.method}
+seed: 137
+cluster_id: default
+calibration_path: null

@@ -1,0 +1,4 @@
+defaults:
+  - /experiment/tempering/bottleneck_replay@_here_
+  - _self_
+method: fine_tune

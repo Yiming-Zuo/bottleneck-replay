@@ -1,0 +1,3 @@
+name: peptides
+data_dir: data/topologies
+tasks: [ALDP, AP]
