@@ -214,3 +214,20 @@ def test_reverse_kernel_configuration(setup):
     data['model']['backward_rule'] = 'invalid'
     with pytest.raises(ValueError, match='unknown backward kernel'):
         molecular_run._validate(data)
+
+@pytest.mark.parametrize('count', [1.9, True, '2', 0, -1])
+def test_matched_edge_counts_require_positive_integers(setup, count):
+    _, config, _ = setup
+    data = json.loads(config.read_text())
+    data['method'] = 'random_bottleneck'
+    data['arrival']['matched_q_by_task'] = {'ALDP': count, '2': 1}
+    with pytest.raises(ValueError, match='matched_q_by_task'):
+        molecular_run._validate(data)
+
+def test_matched_edge_counts_preserve_integers(setup):
+    _, config, _ = setup
+    data = json.loads(config.read_text())
+    data['method'] = 'random_bottleneck'
+    data['arrival']['matched_q_by_task'] = {'ALDP': 2, '2': 1}
+    _, plan = molecular_run._validate(data)
+    assert plan.matched_q_by_task == {0: 2, 2: 1}

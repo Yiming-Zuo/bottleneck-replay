@@ -87,7 +87,7 @@ def _validate(config, *, config_dir=None):
     if opts.get('matched_q_by_task') is not None:
         if paired_fixed_run is not None:
             raise ValueError('specify only one of paired_fixed_run or matched_q_by_task')
-        opts['matched_q_by_task'] = {_resolve_task_id(k): int(v) for k, v in opts['matched_q_by_task'].items()}
+        opts['matched_q_by_task'] = {_resolve_task_id(k): v for k, v in opts['matched_q_by_task'].items()}
     if paired_fixed_run is not None:
         if config['method'] != Method.RANDOM_BOTTLENECK.value:
             raise ValueError('paired_fixed_run is only valid for random_bottleneck')
